@@ -1,0 +1,134 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:Game2048.ViewModels"
+        xmlns:conv="using:Game2048.Converters"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        d:DesignWidth="500"
+        d:DesignHeight="700"
+        x:Class="Game2048.MainWindow"
+        x:DataType="vm:GameViewModel"
+        Title="2048 - Avalonia"
+        Width="500"
+        Height="700">
+
+   <Window.Resources>
+    <conv:TileValueToBrushConverter x:Key="TileValueToBrush"/>
+    <conv:TextColorConverter x:Key="TextColorConverter"/>
+   </Window.Resources>
+
+    <Grid RowDefinitions="Auto,*,Auto,Auto,Auto" Background="White">
+        
+        <!-- Счёт -->
+        <Border Grid.Row="0" Background="LightGray" Margin="10" CornerRadius="8" Padding="10">
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Text="Score:" VerticalAlignment="Center" Margin="0,0,10,0" FontSize="20"/>
+                <TextBlock Text="{Binding Score}" VerticalAlignment="Center" FontWeight="Bold" FontSize="20"/>
+                <TextBlock Text="   High Score:" VerticalAlignment="Center" Margin="20,0,10,0" FontSize="20"/>
+                <TextBlock Text="{Binding HighScore}" VerticalAlignment="Center" FontWeight="Bold" FontSize="20"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Игровое поле -->
+      <Border Grid.Row="1" Background="#F5F5F5" Margin="10" CornerRadius="10" Padding="10">
+    <Border>
+        <ItemsControl ItemsSource="{Binding Tiles}">
+            <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <UniformGrid Rows="4" Columns="4"/>
+                </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                    <Border Margin="1" CornerRadius="2"
+                            Background="{Binding Value, Converter={StaticResource TileValueToBrush}}">
+                        <TextBlock Text="{Binding Value}"
+                                   HorizontalAlignment="Center"
+                                   VerticalAlignment="Center"
+                                   FontSize="32"
+                                   FontWeight="Bold"
+                                   Foreground="{Binding Value, Converter={StaticResource TextColorConverter}}"/>
+                    </Border>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+    </Border>
+</Border>
+
+        <!-- Новая игра -->
+        <Button Grid.Row="2" 
+                Content="🔄 НОВАЯ ИГРА"
+                Command="{Binding NewGameCommand}"
+                HorizontalAlignment="Center"
+                Margin="10"
+                Padding="30,15"
+                Background="#8F7A66" 
+                Foreground="White"
+                FontSize="20"
+                FontWeight="Bold"
+                CornerRadius="8"/>
+
+        <!-- Кнопки управления -->
+        <Border Grid.Row="3" 
+                Background="#CDC1B4" 
+                Margin="10" 
+                CornerRadius="10" 
+                Padding="10">
+            <StackPanel Orientation="Horizontal" 
+                        HorizontalAlignment="Center">
+                <Button Command="{Binding MoveCommand}" 
+                        CommandParameter="Up" 
+                        Content="⬆"
+                        Width="70" 
+                        Height="70" 
+                        Margin="8"
+                        Background="#F67C5F" 
+                        Foreground="White"
+                        FontSize="30"
+                        CornerRadius="10"/>
+                        
+                <Button Command="{Binding MoveCommand}" 
+                        CommandParameter="Down" 
+                        Content="⬇"
+                        Width="70" 
+                        Height="70" 
+                        Margin="8"
+                        Background="#F67C5F" 
+                        Foreground="White"
+                        FontSize="30"
+                        CornerRadius="10"/>
+                        
+                <Button Command="{Binding MoveCommand}" 
+                        CommandParameter="Left" 
+                        Content="⬅"
+                        Width="70" 
+                        Height="70" 
+                        Margin="8"
+                        Background="#F67C5F" 
+                        Foreground="White"
+                        FontSize="30"
+                        CornerRadius="10"/>
+                        
+                <Button Command="{Binding MoveCommand}" 
+                        CommandParameter="Right" 
+                        Content="➡"
+                        Width="70" 
+                        Height="70" 
+                        Margin="8"
+                        Background="#F67C5F" 
+                        Foreground="White"
+                        FontSize="30"
+                        CornerRadius="10"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Подсказка -->
+        <TextBlock Grid.Row="4" 
+                   Text="Нажми на кнопки ↑ ↓ ← → или клавиши на клавиатуре" 
+                   HorizontalAlignment="Center" 
+                   Margin="10"
+                   FontSize="14"
+                   Foreground="Gray"/>
+    </Grid>
+</Window>

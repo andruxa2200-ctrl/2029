@@ -1,0 +1,12 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:conv="using:Game2048.Converters"
+             x:Class="Game2048.App">
+    <Application.Resources>
+        <ResourceDictionary>
+            <conv:TileValueToBrushConverter x:Key="TileValueToBrush"/>
+            <conv:TextColorConverter x:Key="TextColorConverter"/>
+            <conv:BoolToVisibilityConverter x:Key="BoolToVisibility"/>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>
